@@ -4,12 +4,93 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#16A34A">
-    <meta name="description" content="CompBio Analytics - Advanced computational biology platform for multi-omics analysis, protein structure prediction, and collaborative research.">
+    <meta name="description" content="CompBio Analytics - Advanced computational biology analytics platform for research institutions.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="CompBio Analytics - Computational Biology Platform">
-    <meta property="og:description" content="Advanced computational biology analytics with multi-omics analysis, visualization, and collaborative tools for biotech research.">
+    <meta property="og:description" content="AI-powered computational biology analytics for research and analysis.">
     <title>CompBio Analytics | Computational Biology Platform</title>
     <link rel="stylesheet" href="../styles.css">
+    <style>
+        .product-video-section {
+            margin: 60px 0;
+            padding: 40px;
+            background: #F5F7FA;
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .video-container {
+            aspect-ratio: 16 / 9;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed var(--border-color);
+        }
+
+        .video-placeholder-icon {
+            font-size: 64px;
+            text-align: center;
+        }
+
+        .advantage-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .advantage-card {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .advantage-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 8px 24px rgba(22, 163, 74, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .advantage-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .advantage-card p {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .advantage-icon {
+            font-size: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .product-video-section {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .advantage-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
     <!-- Navigation Header -->
@@ -26,32 +107,7 @@
                 </div>
                 <nav class="nav">
                     <a href="../index.html" class="nav-link">Home</a>
-                    <div class="nav-dropdown">
-                        <button class="nav-link nav-dropdown-toggle" id="productsDropdown">Products ▼</button>
-                        <div class="dropdown-menu">
-                            <a href="pharma.html" class="dropdown-item">
-                                <span class="dropdown-icon">💊</span>
-                                <div>
-                                    <div class="dropdown-title">PramaanIQ</div>
-                                    <div class="dropdown-subtitle">Pharma Document Automation</div>
-                                </div>
-                            </a>
-                            <a href="computational-biology.html" class="dropdown-item active-dropdown">
-                                <span class="dropdown-icon">🧬</span>
-                                <div>
-                                    <div class="dropdown-title">CompBio Analytics</div>
-                                    <div class="dropdown-subtitle">Computational Biology Platform</div>
-                                </div>
-                            </a>
-                            <a href="cloud-covers.html" class="dropdown-item">
-                                <span class="dropdown-icon">🛰️</span>
-                                <div>
-                                    <div class="dropdown-title">AI Detection</div>
-                                    <div class="dropdown-subtitle">Satellite Intelligence & Urban Monitoring</div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
+                    <a href="../index.html#what-we-do" class="nav-link">What We Do</a>
                     <a href="../index.html#contact" class="nav-link">Contact</a>
                 </nav>
                 <button class="menu-toggle" id="menuToggle">
@@ -66,16 +122,11 @@
     <!-- Mobile Menu -->
     <nav class="mobile-menu" id="mobileMenu">
         <a href="../index.html" class="mobile-nav-link">Home</a>
-        <div class="mobile-nav-section">
-            <div class="mobile-nav-title">Products</div>
-            <a href="pharma.html" class="mobile-nav-link mobile-nav-sub">💊 PramaanIQ - Pharma</a>
-            <a href="computational-biology.html" class="mobile-nav-link mobile-nav-sub">🧬 CompBio Analytics</a>
-            <a href="cloud-covers.html" class="mobile-nav-link mobile-nav-sub">🛰️ AI Detection</a>
-        </div>
+        <a href="../index.html#what-we-do" class="mobile-nav-link">What We Do</a>
         <a href="../index.html#contact" class="mobile-nav-link">Contact</a>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Product Hero Section -->
     <section class="hero">
         <div class="container">
             <div class="hero-content">
@@ -84,14 +135,14 @@
                     <span class="breadcrumb-separator">→</span>
                     <span class="breadcrumb-item">🔬 RESEARCH</span>
                     <span class="breadcrumb-separator">→</span>
-                    <span class="breadcrumb-item">🚀 DISCOVERY</span>
+                    <span class="breadcrumb-item">📊 ANALYTICS</span>
                 </div>
-                <div class="hero-tagline">Advanced Research Analytics</div>
+                <div class="hero-tagline">CompBio Analytics Platform</div>
                 <h1 class="hero-title">
-                    <span class="highlight">CompBio Analytics</span> - Computational Biology Platform
+                    Advanced <span class="highlight">computational biology</span> analytics
                 </h1>
                 <p class="hero-subtitle">
-                    Advanced computational biology analytics for research institutions and biotech companies. Analyze complex biological data with AI-powered insights, interactive visualization, and collaborative workspace for breakthrough discoveries.
+                    AI-powered platform for analyzing complex biological data, protein structures, genomic sequences, and molecular interactions. Enable breakthrough research with intelligent analytics and visualization.
                 </p>
                 <div class="hero-buttons">
                     <button class="btn btn-primary">🚀 Request Demo</button>
@@ -101,238 +152,204 @@
         </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="features">
+    <!-- Product Video & Advantages Section -->
+    <section class="module-summaries">
         <div class="container">
             <div class="section-header">
-                <h2>Powerful Analytics Tools</h2>
-                <p>Comprehensive computational biology platform for research and discovery</p>
+                <h2>CompBio Analytics Overview</h2>
+                <p>Intelligent computational biology analytics for research institutions</p>
             </div>
+
+            <!-- Video and Advantages Layout -->
+            <div class="product-video-section">
+                <div class="video-container">
+                    <div class="video-placeholder-icon">
+                        🎥<br>
+                        <small style="font-size: 14px; color: var(--text-light); margin-top: 10px;">Video will appear here</small>
+                    </div>
+                </div>
+                <div class="advantage-cards">
+                    <div class="advantage-card">
+                        <h4><span class="advantage-icon">⚡</span> Fast Analysis</h4>
+                        <p>Process large-scale biological datasets in minutes instead of weeks with optimized algorithms.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <h4><span class="advantage-icon">🎯</span> Accurate Results</h4>
+                        <p>AI-powered validation ensures high accuracy in genomic and proteomic analysis workflows.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <h4><span class="advantage-icon">📊</span> Rich Visualization</h4>
+                        <p>Interactive 3D visualization and customizable dashboards for complex biological data.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <h4><span class="advantage-icon">🔬</span> Research Ready</h4>
+                        <p>Publication-quality outputs and comprehensive documentation for peer-reviewed research.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Features Section -->
+    <section class="features" style="padding: 80px 0;">
+        <div class="container">
+            <div class="section-header">
+                <h2>Core Features</h2>
+                <p>Comprehensive computational biology capabilities</p>
+            </div>
+
             <div class="features-grid">
                 <div class="feature-card">
                     <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2v20M2 12h20"></path>
-                            <circle cx="12" cy="12" r="8"></circle>
-                        </svg>
+                        <span style="font-size: 32px;">🧬</span>
                     </div>
-                    <h3>Multi-Omics Analysis</h3>
-                    <p>Integrated analysis of genomics, proteomics, transcriptomics, and metabolomics data. Discover relationships between molecular layers and phenotypes.</p>
+                    <h3>Genomic Analysis</h3>
+                    <p>Analyze genomic sequences, perform variant calling, and identify genetic markers with AI-enhanced accuracy.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 17"></polyline>
-                            <polyline points="17 6 23 6 23 12"></polyline>
-                        </svg>
+                        <span style="font-size: 32px;">🔗</span>
                     </div>
                     <h3>Protein Structure Prediction</h3>
-                    <p>AI-powered 3D protein structure prediction and visualization. Understand protein-protein interactions and design therapeutic targets.</p>
+                    <p>Predict and analyze protein 3D structures using advanced machine learning models and molecular dynamics.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
-                            <polyline points="16 6 12 2 8 6"></polyline>
-                            <line x1="12" y1="2" x2="12" y2="9"></line>
-                        </svg>
+                        <span style="font-size: 32px;">📈</span>
                     </div>
-                    <h3>Gene Sequencing Tools</h3>
-                    <p>Advanced sequence alignment, variant calling, and annotation. Identify mutations, analyze genetic diversity, and support precision medicine.</p>
+                    <h3>Gene Expression Analysis</h3>
+                    <p>Analyze RNA-seq data, identify differentially expressed genes, and perform pathway enrichment analysis.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2v20M2 12h20"></path>
-                            <circle cx="12" cy="12" r="8"></circle>
-                        </svg>
+                        <span style="font-size: 32px;">🧪</span>
                     </div>
-                    <h3>Interactive Visualization</h3>
-                    <p>Beautiful, interactive plots and networks. Explore data from multiple perspectives and generate publication-ready figures instantly.</p>
+                    <h3>Molecular Docking</h3>
+                    <p>Simulate protein-ligand interactions and predict binding affinities for drug discovery applications.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="1"></circle>
-                            <circle cx="19" cy="12" r="1"></circle>
-                            <circle cx="5" cy="12" r="1"></circle>
-                        </svg>
+                        <span style="font-size: 32px;">📊</span>
                     </div>
                     <h3>Statistical Analysis</h3>
-                    <p>Comprehensive statistical toolkit for hypothesis testing, differential expression analysis, and machine learning on biological data.</p>
+                    <p>Comprehensive statistical tools for population genetics, phylogenetic analysis, and evolutionary studies.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2v20M2 12h20"></path>
-                            <circle cx="12" cy="12" r="8"></circle>
-                        </svg>
+                        <span style="font-size: 32px;">🔗</span>
                     </div>
-                    <h3>Collaborative Workspace</h3>
-                    <p>Share projects, annotations, and results with your research team. Real-time collaboration and version control for reproducible science.</p>
+                    <h3>Database Integration</h3>
+                    <p>Access and integrate data from major biological databases including GenBank, UniProt, and PDB.</p>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid" style="margin-top: 60px;">
+                <div class="stat-card">
+                    <div class="stat-number">1000x</div>
+                    <div class="stat-label">Faster Analysis</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">99.5%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Analysis Tools</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Analysis Tools Section -->
-    <section class="solutions" style="background: linear-gradient(135deg, #F5F7FA 0%, #FFFFFF 100%);">
+    <!-- Applications Section -->
+    <section class="features" style="background: #F5F7FA; padding: 80px 0;">
         <div class="container">
             <div class="section-header">
-                <h2>Analysis & Discovery Tools</h2>
-                <p>Complete toolkit for modern computational biology research</p>
-            </div>
-            <div class="solutions-grid">
-                <div class="solution-card">
-                    <div class="solution-bg" style="background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);"></div>
-                    <div class="solution-content">
-                        <h3>🧬 Genomics Analysis</h3>
-                        <p>Whole genome sequencing (WGS), whole exome sequencing (WES), and targeted sequencing analysis with advanced variant interpretation.</p>
-                        <a href="#" class="solution-link">Learn more →</a>
-                    </div>
-                </div>
-                <div class="solution-card">
-                    <div class="solution-bg" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);"></div>
-                    <div class="solution-content">
-                        <h3>📊 Transcriptomics</h3>
-                        <p>RNA-seq analysis, single-cell transcriptomics (scRNA-seq), and differential expression studies. Understand gene regulation and function.</p>
-                        <a href="#" class="solution-link">Learn more →</a>
-                    </div>
-                </div>
-                <div class="solution-card">
-                    <div class="solution-bg" style="background: linear-gradient(135deg, #0891B2 0%, #0E7490 100%);"></div>
-                    <div class="solution-content">
-                        <h3>🧪 Proteomics Analysis</h3>
-                        <p>Mass spectrometry data processing, protein identification, quantification, and post-translational modification analysis.</p>
-                        <a href="#" class="solution-link">Learn more →</a>
-                    </div>
-                </div>
-                <div class="solution-card">
-                    <div class="solution-bg" style="background: linear-gradient(135deg, #84CC16 0%, #65A30D 100%);"></div>
-                    <div class="solution-content">
-                        <h3>🧬 Metabolomics</h3>
-                        <p>Metabolite identification, pathway analysis, and biomarker discovery. Connect metabolism to disease and phenotype.</p>
-                        <a href="#" class="solution-link">Learn more →</a>
-                    </div>
-                </div>
-                <div class="solution-card">
-                    <div class="solution-bg" style="background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);"></div>
-                    <div class="solution-content">
-                        <h3>🧠 Systems Biology</h3>
-                        <p>Network analysis, pathway reconstruction, and systems-level modeling to understand biological complexity.</p>
-                        <a href="#" class="solution-link">Learn more →</a>
-                    </div>
-                </div>
-                <div class="solution-card">
-                    <div class="solution-bg" style="background: linear-gradient(135deg, #2DD4BF 0%, #14B8A6 100%);"></div>
-                    <div class="solution-content">
-                        <h3>🤖 Machine Learning</h3>
-                        <p>Predictive modeling, classification, and clustering. Apply advanced ML algorithms to biological data for precision medicine.</p>
-                        <a href="#" class="solution-link">Learn more →</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Use Cases Section -->
-    <section class="features" style="background: #F5F7FA;">
-        <div class="container">
-            <div class="section-header">
-                <h2>Research Applications</h2>
-                <p>Accelerate discovery across multiple domains</p>
+                <h2>Applications</h2>
+                <p>Diverse use cases across biological research</p>
             </div>
             <div class="features-grid">
                 <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2v20M2 12h20"></path>
-                            <circle cx="12" cy="12" r="8"></circle>
-                        </svg>
-                    </div>
-                    <h3>🔬 Drug Discovery</h3>
-                    <p>Target identification, lead optimization, and pharmacogenomics analysis to accelerate drug development pipelines.</p>
+                    <div class="feature-icon"><span style="font-size: 32px;">💊</span></div>
+                    <h3>Drug Discovery</h3>
+                    <p>Accelerate drug discovery by predicting protein targets, molecular interactions, and drug efficacy.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 17"></polyline>
-                            <polyline points="17 6 23 6 23 12"></polyline>
-                        </svg>
-                    </div>
-                    <h3>🏥 Precision Medicine</h3>
-                    <p>Patient stratification, treatment prediction, and personalized medicine insights using molecular data integration.</p>
+                    <div class="feature-icon"><span style="font-size: 32px;">🧪</span></div>
+                    <h3>Disease Research</h3>
+                    <p>Identify disease biomarkers, genetic risk factors, and potential therapeutic targets.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
-                            <polyline points="16 6 12 2 8 6"></polyline>
-                            <line x1="12" y1="2" x2="12" y2="9"></line>
-                        </svg>
-                    </div>
-                    <h3>🧬 Genomics Research</h3>
-                    <p>Evolutionary analysis, population genetics, and functional genomics to understand genetic diversity and function.</p>
+                    <div class="feature-icon"><span style="font-size: 32px;">🌱</span></div>
+                    <h3>Agricultural Genomics</h3>
+                    <p>Analyze crop genetics, improve breeding programs, and enhance crop yields through genomic selection.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="1"></circle>
-                            <circle cx="19" cy="12" r="1"></circle>
-                            <circle cx="5" cy="12" r="1"></circle>
-                        </svg>
-                    </div>
-                    <h3>🦠 Infectious Disease</h3>
-                    <p>Pathogen sequencing, epidemiology analysis, and vaccine design support using genomic and immunological data.</p>
+                    <div class="feature-icon"><span style="font-size: 32px;">🔬</span></div>
+                    <h3>Metagenomics</h3>
+                    <p>Analyze microbial communities, identify pathogens, and study environmental microbiomes.</p>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Stats Section -->
-    <section class="stats">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-number">1000+</div>
-                    <div class="stat-label">Analysis Tools</div>
+                <div class="feature-card">
+                    <div class="feature-icon"><span style="font-size: 32px;">📡</span></div>
+                    <h3>Evolution Studies</h3>
+                    <p>Perform phylogenetic analysis and study evolutionary relationships across species.</p>
                 </div>
-                <div class="stat-card">
-                    <div class="stat-number">Real-time</div>
-                    <div class="stat-label">Collaboration</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">100%</div>
-                    <div class="stat-label">Reproducible</div>
+                <div class="feature-card">
+                    <div class="feature-icon"><span style="font-size: 32px;">🧫</span></div>
+                    <h3>Systems Biology</h3>
+                    <p>Model biological pathways and understand complex cellular interactions and regulations.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- CTA Section -->
-    <section class="cta" style="background: linear-gradient(135deg, var(--primary-color) 0%, #15803D 100%); padding: 60px 0; text-align: center; color: white;">
-        <div class="container">
-            <h2 style="font-size: 36px; margin-bottom: 20px;">Accelerate Your Biological Research</h2>
-            <p style="font-size: 18px; margin-bottom: 30px; opacity: 0.95;">Unlock insights with advanced computational biology analytics and collaborative tools.</p>
-            <div class="hero-buttons" style="justify-content: center;">
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Accelerate Your Research</h2>
+            <p>Unlock insights from biological data with AI-powered computational biology analytics.</p>
+            <div class="hero-buttons" style="justify-content: center; gap: 16px;">
                 <button class="btn btn-primary">🚀 Request Demo</button>
-                <button class="btn" style="background: white; color: var(--primary-color); border: none;">📞 Contact Sales</button>
+                <button class="btn" style="background: white; color: var(--primary-color); border: none; font-weight: 600; cursor: pointer; padding: 14px 36px; border-radius: 8px;">📞 Contact Sales</button>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="footer" style="background: var(--text-dark); color: white; padding: 60px 0 30px; text-align: center;">
-        <div class="container">
-            <h3 style="margin-bottom: 20px;">Knowrithm Intelligence</h3>
-            <p style="margin-bottom: 30px; opacity: 0.8;">Advanced Intelligence Platforms for Pharma, Biology & Urban Monitoring</p>
-            <div style="display: flex; justify-content: center; gap: 20px; margin-bottom: 30px; flex-wrap: wrap;">
-                <a href="../index.html" style="color: white; text-decoration: none; opacity: 0.8;">Home</a>
-                <a href="pharma.html" style="color: white; text-decoration: none; opacity: 0.8;">PramaanIQ</a>
-                <a href="computational-biology.html" style="color: white; text-decoration: none; opacity: 0.8;">CompBio Analytics</a>
-                <a href="cloud-covers.html" style="color: white; text-decoration: none; opacity: 0.8;">AI Detection</a>
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#what-we-do">What We Do</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                </ul>
             </div>
-            <p style="opacity: 0.6; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px;">© 2026 Knowrithm Intelligence. All rights reserved.</p>
+            <div class="footer-section">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="pharma.html">PramaanIQ</a></li>
+                    <li><a href="computational-biology.html">CompBio Analytics</a></li>
+                    <li><a href="cloud-covers.html">AI Detection</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookies</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Knowrithm Intelligence. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" class="social-link">LinkedIn</a>
+                <a href="#" class="social-link">Twitter</a>
+                <a href="#" class="social-link">GitHub</a>
+            </div>
         </div>
     </footer>
 
