@@ -1,0 +1,19 @@
+{
+  "name": "master-website-template",
+  "version": "1.0.0",
+  "description": "Professional, reusable master website template for any project",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000"
+  },
+  "keywords": [
+    "template",
+    "website",
+    "responsive",
+    "modern",
+    "professional"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
