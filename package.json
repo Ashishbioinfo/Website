@@ -1,0 +1,19 @@
+{
+  "name": "knowrithm-intelligence",
+  "version": "1.0.0",
+  "description": "Knowrithm Intelligence - Advanced Analytics & AI Insights Platform",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000"
+  },
+  "keywords": [
+    "analytics",
+    "intelligence",
+    "ai",
+    "data",
+    "dashboard"
+  ],
+  "author": "Knowrithm",
+  "license": "MIT"
+}

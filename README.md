@@ -1,96 +1,194 @@
-# Sentinel-2 Construction Change Detector
+# Knowrithm Intelligence
 
-A Python baseline for finding **new construction between two Sentinel-2 dates**. It trains a Random Forest on labeled pixels and predicts a binary mask plus a per-pixel probability GeoTIFF. It detects spectral patterns consistent with construction; it cannot determine whether a building is legally permitted.
+A modern, responsive website for Knowrithm Intelligence - Advanced Analytics & AI Insights Platform.
 
-## Data needed
+## Features
 
-Prepare three co-registered GeoTIFFs in the same CRS, pixel grid, and dimensions:
+✨ **Modern Design** - Clean, professional interface inspired by industry leaders
+🎨 **Responsive Layout** - Fully responsive design that works on all devices
+⚡ **Interactive Elements** - Smooth animations and interactive components
+📱 **Mobile Optimized** - Perfect viewing experience on mobile, tablet, and desktop
+🎯 **Performance Optimized** - Fast loading and smooth interactions
+🔒 **Professional Polish** - Enterprise-grade presentation
 
-- `before.tif`: six bands in this exact order: B02, B03, B04, B08, B11, B12.
-- `after.tif`: the same six bands and order from a later date.
-- `labels.tif`: one band, with `0` for not-new-construction, `1` for new construction, and NoData for unlabeled pixels.
+## Project Structure
 
-Use atmospherically corrected surface reflectance from comparable seasons when possible. Apply cloud/shadow masking before training and mark excluded pixels as NoData in both imagery and labels. Resample bands to a common grid before stacking (B02/B03/B04/B08 are 10 m; B11/B12 are 20 m). The script requires aligned grids; it does not download, harmonize, or cloud-mask imagery.
-
-Training reads the labeled pair into memory, so start with manageable training chips or an area of interest rather than a national-scale mosaic. The prediction step processes raster blocks.
-
-## Install
-
-Python 3.10 or later is recommended. In the VS Code terminal:
-
-```powershell
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+```
+├── index.html          # Main HTML file
+├── geospatial-intelligence.html # Satellite intelligence page
+├── Knowrithm_browser.mp4 # Browser-compatible geospatial video (MP3 audio)
+├── Knowrithm_FINAL_v9.mp4 # Original video and fallback
+├── compbio-analytics.html # Computational biology page
+├── pramaaniq.html      # Pharma document automation page
+├── styles.css          # Styling and responsive design
+├── script.js           # Interactive features and animations
+├── package.json        # Project metadata
+└── README.md           # This file
 ```
 
-If Rasterio reports an incompatible PROJ database on Windows, point the current terminal to Rasterio's bundled data before running the commands:
+## Getting Started
 
-```powershell
-$env:PROJ_LIB = (& python -c "import rasterio; print(rasterio.__path__[0])") + "\proj_data"
+### Quick Start
+
+1. **Open in Browser**
+   - Simply open `index.html` in your web browser
+
+2. **Local Development Server**
+   ```bash
+   # Using Python 3
+   python -m http.server 8000
+   
+   # Then visit: http://localhost:8000
+   ```
+
+3. **Using Node.js http-server**
+   ```bash
+   npx http-server
+   
+   # Then visit: http://localhost:8080
+   ```
+
+## Sections
+
+### Header & Navigation
+- Sticky navigation header
+- Mobile hamburger menu
+- Quick navigation links
+
+### Hero Section
+- Eye-catching headline
+- Compelling value proposition
+- Call-to-action buttons
+- Professional typography
+
+### Statistics
+- Key metrics display
+- Animated counter animations
+- Hover effects
+
+### Features Section
+- 6 powerful features
+- Icon-based design
+- Hover animations
+- Responsive grid layout
+
+### Solutions
+- Geospatial Intelligence: Satellite Intelligence & Urban Monitoring
+- CompBio Analytics & Biodiversity Intelligence: Taxonomic identification, microscopic imaging, genomic analytics, and biodiversity monitoring
+- PhrmaAI: Pharma Document Automation
+- Each solution has a dedicated page accessible from the navigation and solution cards
+
+### Call-to-Action Section
+- Prominent call-to-action
+- Gradient background
+- Campaign messaging
+
+### Contact
+- A contact pop-up displays company email and phone details
+- The query form opens a prefilled message in the visitor's email app; the visitor must send it there
+
+### Footer
+- Multiple columns with links
+- Social media links
+- Copyright information
+- Legal/compliance links
+
+## Customization
+
+### Colors
+Edit the CSS variables in `styles.css`:
+```css
+:root {
+    --primary-color: #0066CC;
+    --secondary-color: #00AA44;
+    --dark-bg: #0F1419;
+    --light-bg: #F5F7FA;
+    --text-dark: #1A1D23;
+    --text-light: #666666;
+}
 ```
 
-## Dashboard
+### Content
+Simply edit the HTML in `index.html` to update:
+- Headings and descriptions
+- Feature details
+- Industry solutions
+- Footer information
+- Social media links
 
-Fetched Sentinel-2, Sentinel-1, and Esri preview imagery is cached in memory only while the dashboard process is running; imagery is not saved to disk.
+### Styling
+Modify `styles.css` to:
+- Change colors and fonts
+- Adjust spacing and sizing
+- Add custom animations
+- Customize responsive breakpoints
 
-Nagpur uses the supplied zone coordinates and hides the City selector. Choose a past T1 date and a more recent T2 date; the dashboard searches the public Sentinel-2 L2A catalog near each target date and shows the nearest available scene, including acquisition date and cloud cover. T1 and T2 are interactive Leaflet previews centered on the selected coordinates, each covering a 1 km radius (2 km across). Their metric-only scale bar is capped at 200 px and the map zoom is clamped to levels intended to show about 200 m to 1 km. The change-candidate map shows only detected Sentinel-2 candidates, without a satellite basemap. The separate Esri World Imagery view remains available on each candidate's expanded imagery card, centered at that candidate's coordinates, for visual reference; it is not used in the detection analysis or PDF report. Esri imagery is the latest available in the basemap, not a live feed, and its capture date and clarity vary by location. The Sentinel imagery comparison is a preview, not a trained construction prediction.
+## Browser Support
 
-The comparison panel also provides exploratory L2A spectral-change layers. It uses the Scene Classification Layer to retain clear land pixels (classes 4 and 5), then shows:
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+- Mobile browsers (iOS Safari, Chrome Mobile)
 
-- **Land-clearing candidates:** NDVI decrease of at least 0.25 between T1 and T2.
-- **Built-surface gain candidates:** NDBI increase of at least 0.15 together with NDVI decrease of at least 0.10.
-- **Combined candidates:** both layers, with built-surface candidates highlighted separately.
+## Features in Detail
 
-These fixed-threshold indicators are screening signals only. Candidate patches must contain at least four connected preview pixels (approximately 400 m² at the default 10 m preview resolution); diagonal neighbors count as connected. Crop cycles, bare soil, moisture, shadows, and residual cloud can create candidates. Sentinel-2 multispectral data cannot measure building height; the built-surface layer is not a vertical-building detector or a finding of illegality. Use the trained, locally validated model and permit records for further review.
+### Interactive Elements
+- **Mobile Menu** - Hamburger menu that appears on mobile devices
+- **Smooth Scrolling** - Smooth scroll behavior for navigation links
+- **Demo Modal** - Interactive form for booking demos
+- **Scroll Animations** - Cards fade in as you scroll
+- **Number Animations** - Statistics count up on page load
+- **Header Hide on Scroll** - Header hides when scrolling down
 
-When candidate locations are listed, use **Export candidates to AbhiLekh** to download the selected comparison layer as CSV. In the AbhiLekh flag-review portal, import that file from the Analyst workspace. The export includes each candidate's stable source ID, signal type, coordinates, estimated area, T1/T2 acquisition dates and scene IDs, and screening context. Re-importing the same source IDs is safe; the portal skips duplicates. These screening candidates are not verified construction or legal findings.
+### Responsive Design
+- Mobile-first approach
+- Breakpoints at 768px and 480px
+- Flexible grid layouts
+- Touch-friendly interactive elements
 
-T1/T2 and candidate layers are shown in separate Leaflet maps. The zone and anomaly table/PDF provide links that open the current Google satellite view separately. Google links do not provide historical Google imagery for the selected T1/T2 dates, and Google imagery is not embedded or copied into the PDF. A village-level model detection mask still requires configured village rasters and a trained model.
+## Performance Tips
 
-After loading T1 and T2, use **Download zone report PDF** below the monitoring result. Page one shows the T1/T2 overview images and only the total anomaly count. Following pages include scene details and the area summary, then each qualifying anomaly's coordinates, approximate area, surrounding-context T1/T2 crops with a red candidate outline, current Esri World Imagery centered on the candidate coordinate with provider attribution, a current Google satellite link, and the municipal permit-verification notice. If Esri imagery cannot be fetched, the report says so rather than substituting another image. The basemap is the latest imagery available, not a live feed, and its capture date varies by location. Only connected patches of at least four preview pixels (approximately 400 m² at the default resolution) are listed. Spectral and model candidates are not legal determinations. Sentinel-2's 10 m sampling limits building-level detail; sharper inspection requires licensed high-resolution imagery.
+1. **Optimize Images** - Replace placeholder content with optimized images
+2. **Add Analytics** - Integrate with analytics service
+3. **SEO** - Add more meta tags and structured data
+4. **Caching** - Set up browser caching headers
+5. **CDN** - Use CDN for static assets in production
 
-## Train from Sentinel-2 L2A
+## Deployment
 
-The dashboard preview search is restricted to the Microsoft Planetary Computer `sentinel-2-l2a` collection; it has no Level-1C fallback. These dashboard previews are small RGB chips for viewing, not training inputs. The trainer consumes full-resolution, aligned six-band GeoTIFFs prepared from L2A bottom-of-atmosphere surface reflectance.
+### Static Hosting Options
+- **Netlify**: Connect GitHub repo, auto-deploy
+- **Vercel**: Similar to Netlify, excellent performance
+- **GitHub Pages**: Free hosting for static sites
+- **AWS S3 + CloudFront**: Scalable solution
+- **Traditional Web Hosting**: Upload files via FTP
 
-Prepare the training files as follows:
+### Deployment Steps
+1. Push code to GitHub/GitLab
+2. Connect to hosting service
+3. Configure build/deploy settings
+4. Access your live website
 
-- Select before/after L2A scenes from comparable seasons and the same area. Keep reflectance scaling consistent between dates.
-- Create each six-band raster in this exact order: B02, B03, B04, B08, B11, B12. Use a common CRS/grid/resolution; B11 and B12 are 20 m and need resampling to the chosen grid if using 10 m.
-- Mask clouds, cirrus, cloud shadows, snow, and invalid pixels using the L2A Scene Classification Layer (SCL); mark excluded pixels NoData. Atmospheric correction does not remove clouds or shadows.
-- In QGIS or another GIS, create a one-band label raster aligned exactly to the images: `0` = no new construction, `1` = new construction between the two dates, and NoData for unlabeled pixels. Label both classes across multiple spatial blocks and sites using reliable reference imagery/records.
-- Do not use the RGB preview images or Google Maps screenshots as model inputs; the model requires the six spectral bands and labels.
+## Future Enhancements
 
-Then train the Random Forest:
+- [ ] Add blog section
+- [ ] Implement contact form backend
+- [ ] Add customer testimonials
+- [ ] Create pricing page
+- [ ] Add demo video
+- [ ] Implement search functionality
+- [ ] Add dark mode toggle
+- [ ] Add multi-language support
 
-```powershell
-python src/detect_construction.py train `
-  --before data/before.tif `
-  --after data/after.tif `
-  --labels data/labels.tif `
-  --model models/construction_rf.joblib
-```
+## License
 
-Evaluation uses spatial blocks for its holdout split to reduce the overly optimistic scores that can result from randomly splitting neighboring pixels. Label both classes across multiple 128-pixel blocks and, ideally, across multiple sites. The reported score is a development check, not proof of accuracy in a different region or season.
+MIT License - feel free to use this template for your projects!
 
-## Predict
+## Support
 
-```powershell
-python src/detect_construction.py predict `
-  --before data/before_new.tif `
-  --after data/after_new.tif `
-  --model models/construction_rf.joblib `
-  --output outputs/new_construction.tif `
-  --threshold 0.5
-```
+For questions or issues, please open an issue or contact the development team.
 
-The output mask uses `1` for detected new construction, `0` for not detected, and `255` for NoData. A companion `*_probability.tif` contains the model probability for class 1. Adjust the threshold against independently labeled validation sites; the default is not universally calibrated.
+---
 
-## Important limitations
-
-- The model needs representative, manually labeled examples. No trained weights or satellite imagery are bundled.
-- Construction is inferred from temporal spectral change, so bare soil, demolition, seasonal effects, shadows, and registration errors can cause false detections.
-- Use independent, geographically separated validation data before operational use. Review detections with higher-resolution imagery and local permitting records before taking action.
-- Keep imagery reflectance scaling consistent across training and prediction. Random Forests do not require a particular numeric scale, but inconsistent products can change learned thresholds.
+**Made with ❤️ for Knowrithm Intelligence**
