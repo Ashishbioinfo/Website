@@ -16,8 +16,10 @@ A modern, responsive website for Knowrithm Intelligence - Advanced Analytics & A
 ```
 ├── index.html          # Main HTML file
 ├── geospatial-intelligence.html # Satellite intelligence page
-├── Knowrithm_browser.mp4 # Browser-compatible geospatial video (MP3 audio)
-├── Knowrithm_FINAL_v9.mp4 # Original video and fallback
+├── fintech-analytics.html # FinTech page
+├── assets/             # Background videos, product reels, film and images
+├── Knowrithm_browser.mp4 # Original film (source, not used by the pages)
+├── Knowrithm_FINAL_v9.mp4 # Original film (source, not used by the pages)
 ├── compbio-analytics.html # Computational biology page
 ├── pramaaniq.html      # Pharma document automation page
 ├── styles.css          # Styling and responsive design
@@ -76,6 +78,7 @@ A modern, responsive website for Knowrithm Intelligence - Advanced Analytics & A
 - Geospatial Intelligence: Satellite Intelligence & Urban Monitoring
 - CompBio Analytics & Biodiversity Intelligence: Taxonomic identification, microscopic imaging, genomic analytics, and biodiversity monitoring
 - PhrmaAI: Pharma Document Automation
+- FinTech Intelligence: Risk, fraud and financial analytics
 - Each solution has a dedicated page accessible from the navigation and solution cards
 
 ### Call-to-Action Section
@@ -136,7 +139,8 @@ Modify `styles.css` to:
 ### Interactive Elements
 - **Mobile Menu** - Hamburger menu that appears on mobile devices
 - **Smooth Scrolling** - Smooth scroll behavior for navigation links
-- **Demo Modal** - Interactive form for booking demos
+- **Product Menu** - Dropdown listing all products
+- **Video Box** - Rolls through a short reel for each product
 - **Scroll Animations** - Cards fade in as you scroll
 - **Number Animations** - Statistics count up on page load
 - **Header Hide on Scroll** - Header hides when scrolling down

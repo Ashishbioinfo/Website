@@ -30,6 +30,10 @@ if (contactDialog) {
             }
         });
     });
+    // Allow other pages to link straight to the contact window
+    if (location.hash === '#contact') {
+        contactDialog.showModal();
+    }
     document.getElementById('contactClose').addEventListener('click', () => contactDialog.close());
     contactDialog.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
@@ -55,45 +59,87 @@ if (contactForm) {
         const mailLink = document.createElement('a');
         mailLink.href = `mailto:knowrithmintelligence@gmail.com?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(body)}`;
         mailLink.click();
+
+        // Close the pop-up and tell the visitor what happens next
+        contactDialog.close();
+        const notice = document.createElement('p');
+        notice.className = 'notice';
+        notice.setAttribute('role', 'status');
+        document.body.appendChild(notice);
+        notice.textContent = 'Your email app is opening. Press Send there to deliver your message.';
+        setTimeout(() => notice.remove(), 8000);
     });
 }
 
-// Smooth scroll for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        const href = this.getAttribute('href');
-        if (href !== '#' && !(href === '#contact' && contactDialog) && document.querySelector(href)) {
-            e.preventDefault();
-            const element = document.querySelector(href);
-            if (element) {
-                element.scrollIntoView({ behavior: 'smooth' });
-            }
+// Product menu
+const productMenu = document.getElementById('productMenu');
+const productToggle = document.getElementById('productToggle');
+if (productMenu && productToggle) {
+    const setOpen = (open) => {
+        productMenu.classList.toggle('open', open);
+        productToggle.setAttribute('aria-expanded', open);
+    };
+    productToggle.addEventListener('click', () => setOpen(!productMenu.classList.contains('open')));
+    document.addEventListener('click', (event) => {
+        if (!productMenu.contains(event.target)) setOpen(false);
+    });
+    productMenu.addEventListener('focusout', (event) => {
+        if (event.relatedTarget && !productMenu.contains(event.relatedTarget)) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && productMenu.classList.contains('open')) {
+            setOpen(false);
+            productToggle.focus();
         }
     });
-});
+}
 
-// Add animation to elements on scroll
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
+// Background videos stay still for visitors who prefer reduced motion
+const film = document.getElementById('film');
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.bg-video, #film').forEach((video) => {
+        video.autoplay = false;
+        video.pause();
     });
-}, observerOptions);
+}
 
-// Observe feature cards and solution cards
-document.querySelectorAll('.feature-card, .solution-card, .stat-card, .video-box').forEach(card => {
-    card.style.opacity = '0';
-    card.style.transform = 'translateY(20px)';
-    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(card);
-});
+// Video box: rolls through one short silent reel per product
+const filmFull = document.getElementById('filmFull');
+const filmTabs = [...document.querySelectorAll('#filmTabs button')];
+if (film && filmFull) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = 0;
+    let fullFilm = false;
+
+    const showReel = (index, play) => {
+        current = index % filmTabs.length;
+        const name = filmTabs[current].dataset.reel;
+        fullFilm = false;
+        filmTabs.forEach((tab, i) => tab.setAttribute('aria-pressed', i === current));
+        film.controls = false;
+        film.muted = true;
+        film.poster = `assets/reel-${name}.jpg`;
+        film.src = `assets/reel-${name}.mp4`;
+        filmFull.hidden = false;
+        if (play) film.play().catch(() => {});
+    };
+
+    filmTabs.forEach((tab, i) => tab.addEventListener('click', () => showReel(i, true)));
+    film.addEventListener('ended', () => {
+        if (still && !fullFilm) return;
+        showReel(fullFilm ? 0 : current + 1, !still);
+    });
+    filmFull.addEventListener('click', () => {
+        fullFilm = true;
+        filmTabs.forEach((tab, i) => tab.setAttribute('aria-pressed', i === 0));
+        film.src = matchMedia('(max-width: 900px)').matches ? 'assets/knowrithm-film-720.mp4' : 'assets/knowrithm-film-1080.mp4';
+        film.muted = false;
+        film.controls = true;
+        film.play().catch(() => {});
+        film.focus();
+        filmFull.hidden = true;
+    });
+}
 
 // Rotate Geospatial Intelligence modules
 const geospatialModule = document.getElementById('geospatialModule');
@@ -108,7 +154,7 @@ if (geospatialModule) {
         ['Forest Monitoring', 'Track deforestation, illegal logging, wildfire scars, canopy health, and forest biodiversity pressure.', 'Usage: NDVI, canopy, and fire-scar analytics.'],
         ['Farm & Precision Agriculture', 'Monitor crop health, soil moisture, irrigation patterns, and land-use changes for better farm planning.', 'Usage: Crop-health, soil-moisture, and yield analytics.']
     ];
-    let moduleIndex = 0;
+    let moduleIndex = 1;
 
     const showModule = () => {
         geospatialModule.classList.add('fade-out');
@@ -123,168 +169,7 @@ if (geospatialModule) {
         }, 450);
     };
 
-    setInterval(showModule, 4000);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setInterval(showModule, 4000);
+    }
 }
-
-// Demo button handlers
-document.querySelectorAll('button').forEach(button => {
-    if (button.textContent.includes('demo') || button.textContent.includes('Demo')) {
-        button.addEventListener('click', () => {
-            showDemoModal();
-        });
-    }
-});
-
-// Demo modal
-function showDemoModal() {
-    const modal = document.createElement('div');
-    modal.style.cssText = `
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: rgba(0, 0, 0, 0.5);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 2000;
-        padding: 20px;
-    `;
-
-    const content = document.createElement('div');
-    content.style.cssText = `
-        background: white;
-        border-radius: 12px;
-        padding: 40px;
-        max-width: 500px;
-        width: 100%;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-    `;
-
-    content.innerHTML = `
-        <h2 style="font-size: 28px; margin-bottom: 16px; color: #1A1D23;">Book Your Demo</h2>
-        <p style="color: #666666; margin-bottom: 24px;">Get a personalized walkthrough of Knowrithm Intelligence</p>
-        
-        <form id="demoForm" style="display: flex; flex-direction: column; gap: 16px;">
-            <input type="text" placeholder="Your Name" required style="
-                padding: 12px;
-                border: 1px solid #E0E5EB;
-                border-radius: 8px;
-                font-size: 14px;
-            ">
-            <input type="email" placeholder="Your Email" required style="
-                padding: 12px;
-                border: 1px solid #E0E5EB;
-                border-radius: 8px;
-                font-size: 14px;
-            ">
-            <input type="text" placeholder="Company Name" required style="
-                padding: 12px;
-                border: 1px solid #E0E5EB;
-                border-radius: 8px;
-                font-size: 14px;
-            ">
-            <textarea placeholder="Tell us about your needs" rows="4" style="
-                padding: 12px;
-                border: 1px solid #E0E5EB;
-                border-radius: 8px;
-                font-size: 14px;
-                font-family: inherit;
-            "></textarea>
-            <button type="submit" style="
-                background: #0066CC;
-                color: white;
-                padding: 12px;
-                border: none;
-                border-radius: 8px;
-                font-weight: 600;
-                cursor: pointer;
-                transition: background 0.3s ease;
-            ">Schedule Demo</button>
-            <button type="button" onclick="this.closest('div').parentElement.parentElement.remove()" style="
-                background: #F5F7FA;
-                color: #666666;
-                padding: 12px;
-                border: none;
-                border-radius: 8px;
-                font-weight: 600;
-                cursor: pointer;
-                transition: background 0.3s ease;
-            ">Close</button>
-        </form>
-    `;
-
-    modal.appendChild(content);
-    document.body.appendChild(modal);
-
-    // Handle form submission
-    const form = content.querySelector('#demoForm');
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const formData = new FormData(form);
-        
-        // Show success message
-        const successMsg = document.createElement('div');
-        successMsg.style.cssText = `
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: #00AA44;
-            color: white;
-            padding: 16px 24px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            z-index: 3000;
-            animation: slideIn 0.3s ease;
-        `;
-        successMsg.textContent = '✓ Demo scheduled! Check your email for details.';
-        document.body.appendChild(successMsg);
-        
-        // Remove modal
-        modal.remove();
-        
-        // Remove success message after 3 seconds
-        setTimeout(() => successMsg.remove(), 3000);
-    });
-
-    // Close modal on background click
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-            modal.remove();
-        }
-    });
-}
-
-// Add keyframe animation
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes slideIn {
-        from {
-            transform: translateX(400px);
-            opacity: 0;
-        }
-        to {
-            transform: translateX(0);
-            opacity: 1;
-        }
-    }
-`;
-document.head.appendChild(style);
-
-// Add CSS for menu toggle animation
-const menuStyle = document.createElement('style');
-menuStyle.textContent = `
-    .menu-toggle.active span:nth-child(1) {
-        transform: rotate(-45deg) translate(-8px, 8px);
-    }
-    
-    .menu-toggle.active span:nth-child(2) {
-        opacity: 0;
-    }
-    
-    .menu-toggle.active span:nth-child(3) {
-        transform: rotate(45deg) translate(-8px, -8px);
-    }
-`;
-document.head.appendChild(menuStyle);
